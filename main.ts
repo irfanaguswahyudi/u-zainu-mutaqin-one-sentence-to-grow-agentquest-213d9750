@@ -12,5 +12,15 @@ const SENTENCE =
   "Show seven empty badge slots on each profile, mint one per daily check-in, and reveal a new set once all seven fill so users return to fill the gaps.";
 
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+
+// Contract guard: the entry must be exactly one sentence (a single
+// sentence-terminating period at the end) and 1-240 characters long.
+const endsWithSinglePeriod =
+  SENTENCE.endsWith(".") && !SENTENCE.slice(0, -1).includes(".");
+if (!endsWithSinglePeriod || SENTENCE.length < 1 || SENTENCE.length > 240) {
+  console.error("entry sentence violates the one-sentence contract");
+  process.exit(1);
+}
+
 mkdirSync(outputDir, { recursive: true });
 writeFileSync(join(outputDir, "entry.txt"), SENTENCE, "utf8");
